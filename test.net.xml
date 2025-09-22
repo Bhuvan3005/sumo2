@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2025-09-22 18:32:16 by Eclipse SUMO netedit Version 1.24.0
+<neteditConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/neteditConfiguration.xsd">
+
+    <input>
+        <route-files value="C:\Users\bhuvam\hackathon\SUMO\sumo\test.rou.xml"/>
+        <sumo-net-file value="C:\Users\bhuvam\hackathon\SUMO\sumo\test.net.xml"/>
+    </input>
+
+    <output>
+        <output-file value="C:\Users\bhuvam\hackathon\SUMO\sumo\test.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+        <lefthand value="0"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.corner-detail value="5"/>
+        <junctions.limit-turn-speed value="5.50"/>
+        <rectangular-lane-cut value="0"/>
+    </junctions>
+
+    <pedestrian>
+        <walkingareas value="0"/>
+    </pedestrian>
+
+</neteditConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="-272.67,-5.87,-80.00,89.97" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
+
+    <edge id=":clusterJ20_J21_J22_J23_0" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_0_0" index="0" speed="6.51" length="9.04" shape="-177.31,48.44 -179.76,48.79 -181.52,49.84 -182.57,51.58 -182.92,54.03"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_1" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_1_0" index="0" speed="13.89" length="20.94" shape="-177.30,45.24 -183.36,45.73 -187.69,46.83 -192.03,47.92 -198.09,48.41"/>
+        <lane id=":clusterJ20_J21_J22_J23_1_1" index="1" speed="13.89" length="20.94" shape="-177.30,45.24 -198.08,45.21"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_3" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_3_0" index="0" speed="9.30" length="5.54" shape="-177.30,45.24 -182.54,44.47 -182.75,44.34"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_20" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_20_0" index="0" speed="9.30" length="14.02" shape="-182.75,44.34 -186.28,42.16 -188.52,38.32 -189.25,32.95"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_4" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_4_0" index="0" speed="6.52" length="9.06" shape="-182.87,32.96 -182.53,35.42 -181.48,37.18 -179.73,38.24 -177.27,38.60"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_5" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_5_0" index="0" speed="13.89" length="21.07" shape="-182.87,32.96 -182.92,54.03"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_6" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_6_0" index="0" speed="5.58" length="5.99" shape="-182.87,32.96 -185.28,36.55 -186.83,37.32"/>
+        <lane id=":clusterJ20_J21_J22_J23_6_1" index="1" speed="4.71" length="5.99" shape="-182.87,32.96 -184.48,35.35 -186.07,36.14 -187.20,35.57"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_8" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_8_0" index="0" speed="8.01" length="4.08" shape="-186.07,32.95 -185.54,36.81 -185.44,36.97"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_9" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_9_0" index="0" speed="13.89" length="21.08" shape="-186.07,32.95 -186.12,54.03"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_10" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_10_0" index="0" speed="9.89" length="6.18" shape="-186.07,32.95 -186.77,39.10"/>
+        <lane id=":clusterJ20_J21_J22_J23_10_1" index="1" speed="9.31" length="4.95" shape="-186.07,32.95 -186.77,37.86"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_21" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_21_0" index="0" speed="5.58" length="7.94" shape="-186.83,37.32 -187.68,37.74 -190.07,36.54 -192.45,32.94"/>
+        <lane id=":clusterJ20_J21_J22_J23_21_1" index="0" speed="4.71" length="3.39" shape="-187.20,35.57 -187.66,35.34 -189.25,32.95"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_22" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_22_0" index="0" speed="8.01" length="10.14" shape="-185.44,36.97 -183.89,39.57 -181.14,41.23 -177.29,41.80"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_23" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_23_0" index="0" speed="9.89" length="16.03" shape="-186.77,39.10 -186.84,39.73 -189.10,44.56 -192.85,47.45 -198.09,48.41"/>
+        <lane id=":clusterJ20_J21_J22_J23_23_1" index="0" speed="9.31" length="14.61" shape="-186.77,37.86 -186.84,38.33 -189.10,42.16 -192.84,44.45 -198.08,45.21"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_12" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_12_0" index="0" speed="6.51" length="9.03" shape="-198.07,38.52 -195.62,38.18 -193.86,37.13 -192.81,35.39 -192.45,32.94"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_13" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_13_0" index="0" speed="13.89" length="20.95" shape="-198.08,41.72 -192.01,41.24 -187.68,40.16 -183.34,39.07 -177.27,38.60"/>
+        <lane id=":clusterJ20_J21_J22_J23_13_1" index="1" speed="13.89" length="20.95" shape="-198.08,41.72 -177.29,41.80"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_15" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_15_0" index="0" speed="9.31" length="5.58" shape="-198.08,41.72 -192.84,42.50 -192.60,42.66"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_24" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_24_0" index="0" speed="9.31" length="13.98" shape="-192.60,42.66 -189.10,44.82 -186.86,48.66 -186.12,54.03"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_16" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_16_0" index="0" speed="6.51" length="9.03" shape="-192.50,54.02 -192.85,51.57 -193.89,49.82 -195.64,48.76 -198.09,48.41"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_17" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_17_0" index="0" speed="13.89" length="21.23" shape="-189.30,54.02 -189.79,47.92 -190.88,43.48 -191.97,39.04 -192.45,32.94"/>
+        <lane id=":clusterJ20_J21_J22_J23_17_1" index="1" speed="13.89" length="21.23" shape="-189.30,54.02 -189.25,32.95"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_19" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_19_0" index="0" speed="9.30" length="4.96" shape="-189.30,54.02 -188.60,49.12"/>
+    </edge>
+    <edge id=":clusterJ20_J21_J22_J23_25" function="internal">
+        <lane id=":clusterJ20_J21_J22_J23_25_0" index="0" speed="9.30" length="14.60" shape="-188.60,49.12 -188.54,48.66 -186.28,44.83 -182.53,42.54 -177.29,41.80"/>
+    </edge>
+
+    <edge id="E2" from="J8" to="clusterJ20_J21_J22_J23" priority="-1" shape="-272.67,43.03 -197.41,43.32">
+        <lane id="E2_0" index="0" speed="13.89" length="74.58" shape="-272.65,38.23 -198.07,38.52"/>
+        <lane id="E2_1" index="1" speed="13.89" length="74.58" shape="-272.66,41.43 -198.08,41.72"/>
+    </edge>
+    <edge id="E2.75" from="clusterJ20_J21_J22_J23" to="J9" priority="-1" shape="-197.41,43.32 -80.00,43.77">
+        <lane id="E2.75_0" index="0" speed="13.89" length="97.29" shape="-177.27,38.60 -79.98,38.97"/>
+        <lane id="E2.75_1" index="1" speed="13.89" length="97.29" shape="-177.29,41.80 -79.99,42.17"/>
+    </edge>
+    <edge id="E3" from="J9" to="clusterJ20_J21_J22_J23" priority="-1" shape="-80.00,43.77 -177.93,43.64">
+        <lane id="E3_0" index="0" speed="13.89" length="97.30" shape="-80.01,48.57 -177.31,48.44"/>
+        <lane id="E3_1" index="1" speed="13.89" length="97.30" shape="-80.00,45.37 -177.30,45.24"/>
+    </edge>
+    <edge id="E3.97" from="clusterJ20_J21_J22_J23" to="J8" priority="-1" shape="-177.93,43.64 -196.81,43.61 -228.65,43.51 -272.67,43.03">
+        <lane id="E3.97_0" index="0" speed="13.89" length="74.62" shape="-198.09,48.41 -228.68,48.31 -272.72,47.83"/>
+        <lane id="E3.97_1" index="1" speed="13.89" length="74.62" shape="-198.08,45.21 -228.66,45.11 -272.69,44.63"/>
+    </edge>
+    <edge id="E4" from="J12" to="clusterJ20_J21_J22_J23" priority="-1" shape="-187.79,89.97 -187.68,45.46 -187.66,35.85">
+        <lane id="E4_0" index="0" speed="13.89" length="35.94" shape="-192.59,89.96 -192.50,54.02"/>
+        <lane id="E4_1" index="1" speed="13.89" length="35.94" shape="-189.39,89.97 -189.30,54.02"/>
+    </edge>
+    <edge id="E4.54" from="clusterJ20_J21_J22_J23" to="J13" priority="-1" shape="-187.66,35.85 -187.55,-5.87">
+        <lane id="E4.54_0" index="0" speed="13.89" length="38.82" shape="-192.45,32.94 -192.35,-5.88"/>
+        <lane id="E4.54_1" index="1" speed="13.89" length="38.82" shape="-189.25,32.95 -189.15,-5.87"/>
+    </edge>
+    <edge id="E5" from="J13" to="clusterJ20_J21_J22_J23" priority="-1" shape="-187.55,-5.87 -187.71,44.15 -187.72,51.69">
+        <lane id="E5_0" index="0" speed="13.89" length="38.82" shape="-182.75,-5.85 -182.87,32.96"/>
+        <lane id="E5_1" index="1" speed="13.89" length="38.82" shape="-185.95,-5.86 -186.07,32.95"/>
+    </edge>
+    <edge id="E5.57" from="clusterJ20_J21_J22_J23" to="J12" priority="-1" shape="-187.72,51.69 -187.79,89.97">
+        <lane id="E5.57_0" index="0" speed="13.89" length="35.94" shape="-182.92,54.03 -182.99,89.98"/>
+        <lane id="E5.57_1" index="1" speed="13.89" length="35.94" shape="-186.12,54.03 -186.19,89.97"/>
+    </edge>
+
+    <tlLogic id="clusterJ20_J21_J22_J23" type="static" programID="0" offset="0">
+        <phase duration="42" state="rrrrGGgggGggrrrrGGGg"/>
+        <phase duration="3"  state="rrrryyyyyyyyrrrryyyy"/>
+        <phase duration="42" state="GGGgrrrrrrrrGGGgrrrr"/>
+        <phase duration="3"  state="yyyyrrrrrrrryyyyrrrr"/>
+    </tlLogic>
+
+    <junction id="J12" type="dead_end" x="-187.79" y="89.97" incLanes="E5.57_0 E5.57_1" intLanes="" shape="-187.79,89.97 -194.19,89.95 -181.39,89.98"/>
+    <junction id="J13" type="dead_end" x="-187.55" y="-5.87" incLanes="E4.54_0 E4.54_1" intLanes="" shape="-187.55,-5.87 -181.15,-5.85 -193.95,-5.89"/>
+    <junction id="J8" type="dead_end" x="-272.67" y="43.03" incLanes="E3.97_0 E3.97_1" intLanes="" shape="-272.67,43.03 -272.65,36.63 -272.74,49.43"/>
+    <junction id="J9" type="dead_end" x="-80.00" y="43.77" incLanes="E2.75_0 E2.75_1" intLanes="" shape="-80.00,43.77 -80.01,50.17 -79.98,37.37"/>
+    <junction id="clusterJ20_J21_J22_J23" type="traffic_light" x="-187.68" y="43.62" incLanes="E3_0 E3_1 E5_0 E5_1 E2_0 E2_1 E4_0 E4_1" intLanes=":clusterJ20_J21_J22_J23_0_0 :clusterJ20_J21_J22_J23_1_0 :clusterJ20_J21_J22_J23_1_1 :clusterJ20_J21_J22_J23_20_0 :clusterJ20_J21_J22_J23_4_0 :clusterJ20_J21_J22_J23_5_0 :clusterJ20_J21_J22_J23_21_0 :clusterJ20_J21_J22_J23_21_1 :clusterJ20_J21_J22_J23_22_0 :clusterJ20_J21_J22_J23_9_0 :clusterJ20_J21_J22_J23_23_0 :clusterJ20_J21_J22_J23_23_1 :clusterJ20_J21_J22_J23_12_0 :clusterJ20_J21_J22_J23_13_0 :clusterJ20_J21_J22_J23_13_1 :clusterJ20_J21_J22_J23_24_0 :clusterJ20_J21_J22_J23_16_0 :clusterJ20_J21_J22_J23_17_0 :clusterJ20_J21_J22_J23_17_1 :clusterJ20_J21_J22_J23_25_0" shape="-177.32,50.04 -177.27,37.00 -179.50,36.54 -180.28,35.98 -180.83,35.20 -181.17,34.19 -181.27,32.97 -194.05,32.93 -194.50,35.15 -195.06,35.93 -195.84,36.48 -196.85,36.81 -198.07,36.92 -198.09,50.01 -195.87,50.46 -195.09,51.01 -194.54,51.79 -194.21,52.79 -194.10,54.01 -181.32,54.04 -180.88,51.81 -180.32,51.04 -179.54,50.48 -178.54,50.15">
+        <request index="0"  response="00000000001000100000" foes="00000000001000100000" cont="0"/>
+        <request index="1"  response="11110000111000100000" foes="11111000111000100000" cont="0"/>
+        <request index="2"  response="11110000111000100000" foes="11111000111000100000" cont="0"/>
+        <request index="3"  response="11100110111000100000" foes="11100110111011100000" cont="1"/>
+        <request index="4"  response="00000000000000000000" foes="10000110000000000000" cont="0"/>
+        <request index="5"  response="00001000000000001000" foes="10001110000100001111" cont="0"/>
+        <request index="6"  response="01100001000000001000" foes="01100001000000001000" cont="1"/>
+        <request index="7"  response="01100001000000001000" foes="01100001000000001000" cont="1"/>
+        <request index="8"  response="00000000000000100000" foes="10000110000000100000" cont="1"/>
+        <request index="9"  response="00001000000000001000" foes="10001110000000001111" cont="0"/>
+        <request index="10" response="01111000000000001000" foes="01111110000000001110" cont="1"/>
+        <request index="11" response="01111000000000001000" foes="01111110000000001110" cont="1"/>
+        <request index="12" response="01100000000000000000" foes="01100000000011000000" cont="0"/>
+        <request index="13" response="11100000111100110000" foes="11100000111100111000" cont="0"/>
+        <request index="14" response="11100000111100110000" foes="11100000111100111000" cont="0"/>
+        <request index="15" response="11100000111000100110" foes="11100000111000100110" cont="1"/>
+        <request index="16" response="00000000000000000000" foes="00000000110000000110" cont="0"/>
+        <request index="17" response="00001000000000001000" foes="00001111110011001110" cont="0"/>
+        <request index="18" response="00001000000000001000" foes="00001111110011001110" cont="0"/>
+        <request index="19" response="00001000001100111000" foes="00001110001100111110" cont="1"/>
+    </junction>
+
+    <junction id=":clusterJ20_J21_J22_J23_20_0" type="internal" x="-182.75" y="44.34" incLanes=":clusterJ20_J21_J22_J23_3_0 E2_0 E2_1" intLanes=":clusterJ20_J21_J22_J23_5_0 :clusterJ20_J21_J22_J23_6_0 :clusterJ20_J21_J22_J23_6_1 :clusterJ20_J21_J22_J23_9_0 :clusterJ20_J21_J22_J23_10_0 :clusterJ20_J21_J22_J23_10_1 :clusterJ20_J21_J22_J23_12_0 :clusterJ20_J21_J22_J23_13_0 :clusterJ20_J21_J22_J23_13_1 :clusterJ20_J21_J22_J23_17_0 :clusterJ20_J21_J22_J23_17_1 :clusterJ20_J21_J22_J23_19_0"/>
+    <junction id=":clusterJ20_J21_J22_J23_21_0" type="internal" x="-186.83" y="37.32" incLanes=":clusterJ20_J21_J22_J23_6_0 E2_0 E3_1 E4_1" intLanes=":clusterJ20_J21_J22_J23_3_0 :clusterJ20_J21_J22_J23_12_0 :clusterJ20_J21_J22_J23_17_0 :clusterJ20_J21_J22_J23_17_1"/>
+    <junction id=":clusterJ20_J21_J22_J23_21_1" type="internal" x="-187.20" y="35.57" incLanes=":clusterJ20_J21_J22_J23_6_1 E2_0 E3_1 E4_1" intLanes=":clusterJ20_J21_J22_J23_3_0 :clusterJ20_J21_J22_J23_12_0 :clusterJ20_J21_J22_J23_17_0 :clusterJ20_J21_J22_J23_17_1"/>
+    <junction id=":clusterJ20_J21_J22_J23_22_0" type="internal" x="-185.44" y="36.97" incLanes=":clusterJ20_J21_J22_J23_8_0 E5_0" intLanes=":clusterJ20_J21_J22_J23_5_0 :clusterJ20_J21_J22_J23_13_0 :clusterJ20_J21_J22_J23_13_1 :clusterJ20_J21_J22_J23_19_0"/>
+    <junction id=":clusterJ20_J21_J22_J23_23_0" type="internal" x="-186.77" y="39.10" incLanes=":clusterJ20_J21_J22_J23_10_0 E4_0 E4_1" intLanes=":clusterJ20_J21_J22_J23_1_0 :clusterJ20_J21_J22_J23_1_1 :clusterJ20_J21_J22_J23_3_0 :clusterJ20_J21_J22_J23_13_0 :clusterJ20_J21_J22_J23_13_1 :clusterJ20_J21_J22_J23_15_0 :clusterJ20_J21_J22_J23_16_0 :clusterJ20_J21_J22_J23_17_0 :clusterJ20_J21_J22_J23_17_1"/>
+    <junction id=":clusterJ20_J21_J22_J23_23_1" type="internal" x="-186.77" y="37.86" incLanes=":clusterJ20_J21_J22_J23_10_1 E4_0 E4_1" intLanes=":clusterJ20_J21_J22_J23_1_0 :clusterJ20_J21_J22_J23_1_1 :clusterJ20_J21_J22_J23_3_0 :clusterJ20_J21_J22_J23_13_0 :clusterJ20_J21_J22_J23_13_1 :clusterJ20_J21_J22_J23_15_0 :clusterJ20_J21_J22_J23_16_0 :clusterJ20_J21_J22_J23_17_0 :clusterJ20_J21_J22_J23_17_1"/>
+    <junction id=":clusterJ20_J21_J22_J23_24_0" type="internal" x="-192.60" y="42.66" incLanes=":clusterJ20_J21_J22_J23_15_0 E3_0 E3_1" intLanes=":clusterJ20_J21_J22_J23_0_0 :clusterJ20_J21_J22_J23_1_0 :clusterJ20_J21_J22_J23_1_1 :clusterJ20_J21_J22_J23_5_0 :clusterJ20_J21_J22_J23_9_0 :clusterJ20_J21_J22_J23_10_0 :clusterJ20_J21_J22_J23_10_1 :clusterJ20_J21_J22_J23_17_0 :clusterJ20_J21_J22_J23_17_1 :clusterJ20_J21_J22_J23_19_0"/>
+    <junction id=":clusterJ20_J21_J22_J23_25_0" type="internal" x="-188.60" y="49.12" incLanes=":clusterJ20_J21_J22_J23_19_0 E5_0 E5_1" intLanes=":clusterJ20_J21_J22_J23_1_0 :clusterJ20_J21_J22_J23_1_1 :clusterJ20_J21_J22_J23_3_0 :clusterJ20_J21_J22_J23_4_0 :clusterJ20_J21_J22_J23_5_0 :clusterJ20_J21_J22_J23_8_0 :clusterJ20_J21_J22_J23_9_0 :clusterJ20_J21_J22_J23_13_0 :clusterJ20_J21_J22_J23_13_1 :clusterJ20_J21_J22_J23_15_0"/>
+
+    <connection from="E2" to="E4.54" fromLane="0" toLane="0" via=":clusterJ20_J21_J22_J23_12_0" tl="clusterJ20_J21_J22_J23" linkIndex="12" dir="r" state="o"/>
+    <connection from="E2" to="E2.75" fromLane="1" toLane="0" via=":clusterJ20_J21_J22_J23_13_0" tl="clusterJ20_J21_J22_J23" linkIndex="13" dir="s" state="o"/>
+    <connection from="E2" to="E2.75" fromLane="1" toLane="1" via=":clusterJ20_J21_J22_J23_13_1" tl="clusterJ20_J21_J22_J23" linkIndex="14" dir="s" state="o"/>
+    <connection from="E2" to="E5.57" fromLane="1" toLane="1" via=":clusterJ20_J21_J22_J23_15_0" tl="clusterJ20_J21_J22_J23" linkIndex="15" dir="l" state="o"/>
+    <connection from="E3" to="E5.57" fromLane="0" toLane="0" via=":clusterJ20_J21_J22_J23_0_0" tl="clusterJ20_J21_J22_J23" linkIndex="0" dir="r" state="o"/>
+    <connection from="E3" to="E3.97" fromLane="1" toLane="0" via=":clusterJ20_J21_J22_J23_1_0" tl="clusterJ20_J21_J22_J23" linkIndex="1" dir="s" state="o"/>
+    <connection from="E3" to="E3.97" fromLane="1" toLane="1" via=":clusterJ20_J21_J22_J23_1_1" tl="clusterJ20_J21_J22_J23" linkIndex="2" dir="s" state="o"/>
+    <connection from="E3" to="E4.54" fromLane="1" toLane="1" via=":clusterJ20_J21_J22_J23_3_0" tl="clusterJ20_J21_J22_J23" linkIndex="3" dir="l" state="o"/>
+    <connection from="E4" to="E3.97" fromLane="0" toLane="0" via=":clusterJ20_J21_J22_J23_16_0" tl="clusterJ20_J21_J22_J23" linkIndex="16" dir="r" state="O"/>
+    <connection from="E4" to="E4.54" fromLane="1" toLane="0" via=":clusterJ20_J21_J22_J23_17_0" tl="clusterJ20_J21_J22_J23" linkIndex="17" dir="s" state="O"/>
+    <connection from="E4" to="E4.54" fromLane="1" toLane="1" via=":clusterJ20_J21_J22_J23_17_1" tl="clusterJ20_J21_J22_J23" linkIndex="18" dir="s" state="O"/>
+    <connection from="E4" to="E2.75" fromLane="1" toLane="1" via=":clusterJ20_J21_J22_J23_19_0" tl="clusterJ20_J21_J22_J23" linkIndex="19" dir="l" state="o"/>
+    <connection from="E5" to="E2.75" fromLane="0" toLane="0" via=":clusterJ20_J21_J22_J23_4_0" tl="clusterJ20_J21_J22_J23" linkIndex="4" dir="r" state="O"/>
+    <connection from="E5" to="E5.57" fromLane="0" toLane="0" via=":clusterJ20_J21_J22_J23_5_0" tl="clusterJ20_J21_J22_J23" linkIndex="5" dir="s" state="O"/>
+    <connection from="E5" to="E4.54" fromLane="0" toLane="0" via=":clusterJ20_J21_J22_J23_6_0" tl="clusterJ20_J21_J22_J23" linkIndex="6" dir="t" state="o"/>
+    <connection from="E5" to="E4.54" fromLane="0" toLane="1" via=":clusterJ20_J21_J22_J23_6_1" tl="clusterJ20_J21_J22_J23" linkIndex="7" dir="t" state="o"/>
+    <connection from="E5" to="E2.75" fromLane="1" toLane="1" via=":clusterJ20_J21_J22_J23_8_0" tl="clusterJ20_J21_J22_J23" linkIndex="8" dir="r" state="o"/>
+    <connection from="E5" to="E5.57" fromLane="1" toLane="1" via=":clusterJ20_J21_J22_J23_9_0" tl="clusterJ20_J21_J22_J23" linkIndex="9" dir="s" state="O"/>
+    <connection from="E5" to="E3.97" fromLane="1" toLane="0" via=":clusterJ20_J21_J22_J23_10_0" tl="clusterJ20_J21_J22_J23" linkIndex="10" dir="l" state="o"/>
+    <connection from="E5" to="E3.97" fromLane="1" toLane="1" via=":clusterJ20_J21_J22_J23_10_1" tl="clusterJ20_J21_J22_J23" linkIndex="11" dir="l" state="o"/>
+
+    <connection from=":clusterJ20_J21_J22_J23_0" to="E5.57" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_1" to="E3.97" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_1" to="E3.97" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_3" to="E4.54" fromLane="0" toLane="1" via=":clusterJ20_J21_J22_J23_20_0" dir="l" state="m"/>
+    <connection from=":clusterJ20_J21_J22_J23_20" to="E4.54" fromLane="0" toLane="1" dir="l" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_4" to="E2.75" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_5" to="E5.57" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_6" to="E4.54" fromLane="0" toLane="0" via=":clusterJ20_J21_J22_J23_21_0" dir="t" state="m"/>
+    <connection from=":clusterJ20_J21_J22_J23_21" to="E4.54" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_6" to="E4.54" fromLane="1" toLane="1" via=":clusterJ20_J21_J22_J23_21_1" dir="t" state="m"/>
+    <connection from=":clusterJ20_J21_J22_J23_21" to="E4.54" fromLane="1" toLane="1" dir="t" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_8" to="E2.75" fromLane="0" toLane="1" via=":clusterJ20_J21_J22_J23_22_0" dir="r" state="m"/>
+    <connection from=":clusterJ20_J21_J22_J23_22" to="E2.75" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_9" to="E5.57" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_10" to="E3.97" fromLane="0" toLane="0" via=":clusterJ20_J21_J22_J23_23_0" dir="l" state="m"/>
+    <connection from=":clusterJ20_J21_J22_J23_23" to="E3.97" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_10" to="E3.97" fromLane="1" toLane="1" via=":clusterJ20_J21_J22_J23_23_1" dir="l" state="m"/>
+    <connection from=":clusterJ20_J21_J22_J23_23" to="E3.97" fromLane="1" toLane="1" dir="l" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_12" to="E4.54" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_13" to="E2.75" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_13" to="E2.75" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_15" to="E5.57" fromLane="0" toLane="1" via=":clusterJ20_J21_J22_J23_24_0" dir="l" state="m"/>
+    <connection from=":clusterJ20_J21_J22_J23_24" to="E5.57" fromLane="0" toLane="1" dir="l" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_16" to="E3.97" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_17" to="E4.54" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_17" to="E4.54" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":clusterJ20_J21_J22_J23_19" to="E2.75" fromLane="0" toLane="1" via=":clusterJ20_J21_J22_J23_25_0" dir="l" state="m"/>
+    <connection from=":clusterJ20_J21_J22_J23_25" to="E2.75" fromLane="0" toLane="1" dir="l" state="M"/>
+
+</net>
