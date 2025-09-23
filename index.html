@@ -344,7 +344,6 @@
             <div id="ns-yellow" class="tl-dot tl-yellow"></div>
             <div id="ns-green" class="tl-dot tl-green"></div>
           </div>
-          <div class="demand">Vehicles: <strong id="demand-ns">0</strong></div>
         </section>
 
         <!-- Current Phase -->
@@ -369,7 +368,6 @@
             <div id="ew-yellow" class="tl-dot tl-yellow"></div>
             <div id="ew-green" class="tl-dot tl-green"></div>
           </div>
-          <div class="demand">Vehicles: <strong id="demand-ew">0</strong></div>
         </section>
       </div>
     </div>
@@ -498,8 +496,8 @@
 
     // Function to draw traffic signals
     function drawTrafficSignal(x, y, direction, state) {
-      const signalWidth = 12;
-      const signalHeight = 30;
+      const signalWidth = 18;
+      const signalHeight = 45;
       
       ctx.save();
       
@@ -513,10 +511,10 @@
       ctx.strokeRect(x - signalWidth/2, y - signalHeight/2, signalWidth, signalHeight);
       
       // Light positions
-      const lightRadius = 3;
-      const redY = y - signalHeight/2 + 6;
+      const lightRadius = 5;
+      const redY = y - signalHeight/2 + 9;
       const yellowY = y;
-      const greenY = y + signalHeight/2 - 6;
+      const greenY = y + signalHeight/2 - 9;
       
       // Red light
       ctx.fillStyle = state === 'red' ? '#ff4444' : '#440000';
@@ -610,7 +608,7 @@
     // vehicles
     (f.vehicles||[]).forEach(v => {
       const x = tx(v.x), y = ty(v.y);
-      const size = Math.min(14, Math.max(8, scale * 0.025));  // Slightly smaller vehicles
+      const size = Math.min(20, Math.max(12, scale * 0.035));  // Larger vehicles
       const angle = (v.angle || 0) * Math.PI / 180;
       
       // Additional position adjustment based on vehicle angle
@@ -715,8 +713,6 @@
 
     const timerEl = document.getElementById('timer');
     const phaseText = document.getElementById('phase-text');
-    const demandNS = document.getElementById('demand-ns');
-    const demandEW = document.getElementById('demand-ew');
     const frameInfo = document.getElementById('frame-info');
     const timeInfo = document.getElementById('time-info');
     const playbackSpeedEl = document.getElementById('playback-speed');
@@ -780,11 +776,6 @@
       timeInfo.textContent = state.frameInfo.time !== null ? 
         state.frameInfo.time.toFixed(2) + 's' : '--s';
       playbackSpeedEl.textContent = state.playbackSpeed.toFixed(1) + 'x';
-      
-      // Update vehicle counts (simplified - could be enhanced with direction-specific counting)
-      const halfVehicles = Math.floor(state.frameInfo.vehicles / 2);
-      demandNS.textContent = halfVehicles + Math.floor(Math.random() * 3);
-      demandEW.textContent = state.frameInfo.vehicles - halfVehicles + Math.floor(Math.random() * 2);
     }
 
     // Initialize dashboard
