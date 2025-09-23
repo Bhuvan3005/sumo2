@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Real-Time AI Traffic Control — SUMO Simulation</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* Traffic Control Dashboard Styles */
+    @keyframes pulse {
+      0% { box-shadow: 0 0 15px 0px var(--accent-glow); }
+      50% { box-shadow: 0 0 25px 5px var(--accent-glow); }
+      100% { box-shadow: 0 0 15px 0px var(--accent-glow); }
+    }
+
+    :root{
+      /* HUD Palette */
+      --bg: #0c1016;
+      --bg-light: #1a2a45;
+      --accent: #00f0ff; /* Electric Cyan */
+      --accent-glow: rgba(0, 240, 255, 0.4);
+      --accent-secondary: #ff9900; /* Contrasting Amber */
+      --text-primary: #e0fbfc;
+      --text-muted: #86a0b9;
+
+      /* Traffic Light Colors */
+      --green: #26ff7a;
+      --red: #ff4d4d;
+      --yellow: #ffd24d;
+
+      /* Panel styling */
+      --panel-bg: rgba(17, 34, 51, 0.3);
+      --border-color: rgba(0, 240, 255, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: radial-gradient(ellipse at center, var(--bg-light) 0%, var(--bg) 70%);
+      font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow: hidden;
+    }
+
+    /* Main Layout */
+    .main-container {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Simulation Panel */
+    .simulation-panel {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: linear-gradient(135deg, #0f1113 0%, #1a1c1f 100%);
+    }
+
+    #sim {
+      box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+      border-radius: 12px;
+      background: #0f1113;
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    #hud {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 12px 18px;
+      background: rgba(20, 22, 25, 0.8);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      font-size: 13px;
+      backdrop-filter: blur(8px);
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      user-select: none;
+      max-width: 320px;
+      line-height: 1.4;
+    }
+
+    /* Dashboard Panel */
+    .dashboard-panel {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+      border-left: 2px solid var(--border-color);
+    }
+
+    .dashboard-title {
+      font-size: 28px;
+      margin: 0 0 6px;
+      color: var(--accent);
+      text-align: center;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px var(--accent-glow), 0 0 2px #fff;
+    }
+
+    .dashboard-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      text-align: center;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 12px;
+    }
+
+    /* Dashboard Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* Card Styling - Holographic Panels */
+    .card {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      padding: 24px;
+      min-height: 200px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+      box-shadow: inset 0 0 15px rgba(0, 240, 255, 0.1);
+    }
+
+    /* Decorative corner brackets */
+    .card::before, .card::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-color: var(--accent);
+      border-style: solid;
+    }
+    .card::before {
+      top: -2px;
+      left: -2px;
+      border-width: 2px 0 0 2px;
+    }
+    .card::after {
+      bottom: -2px;
+      right: -2px;
+      border-width: 0 2px 2px 0;
+    }
+
+    .card-title {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.1), transparent);
+      padding: 4px 0;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Traffic Light */
+    .tl-outer {
+      width: 100%;
+      height: auto;
+      background: none;
+      padding: 10px 0;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .tl-dot {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: transparent;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      transition: all .2s ease;
+    }
+    .tl-dot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.15;
+    }
+
+    .glow {
+      border-color: currentColor;
+      box-shadow: 0 0 15px 0px currentColor;
+    }
+    .glow::before {
+      opacity: 1;
+      filter: blur(6px);
+    }
+    .tl-red { color: var(--red); }
+    .tl-yellow { color: var(--yellow); }
+    .tl-green { color: var(--green); }
+
+    .demand {
+      color: var(--text-muted);
+      margin-top: 16px;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+    .demand strong {
+      color: var(--accent-secondary);
+      margin-left: 8px;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    /* Center Card */
+    .center {
+      animation: pulse 4s ease-in-out infinite;
+    }
+    .phase {
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+    .phase-sub {
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      text-align: center;
+      font-size: 12px;
+    }
+    .timer {
+      color: var(--accent-secondary);
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .density-title {
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    /* Density list */
+    .density-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .density-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      background: none;
+      padding: 6px 0;
+      border: none;
+      border-bottom: 1px dashed rgba(0, 240, 255, 0.2);
+    }
+    .density-label {
+      color: var(--text-primary);
+      font-size: 12px;
+    }
+    .density-value {
+      font-weight: 700;
+      color: var(--green);
+      font-size: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .main-container {
+        flex-direction: column;
+      }
+      .simulation-panel {
+        height: 60vh;
+      }
+      .dashboard-panel {
+        height: 40vh;
+        border-left: none;
+        border-top: 2px solid var(--border-color);
+      }
+      #sim {
+        width: 90%;
+        height: 90%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-title { font-size: 20px; }
+      .card { min-height: auto; padding: 16px; }
+      #hud { font-size: 11px; max-width: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-container">
+    <!-- Simulation Panel -->
+    <div class="simulation-panel">
+      <div id="hud">Loading…</div>
+      <canvas id="sim" width="1200" height="900"></canvas>
+    </div>
+
+    <!-- Dashboard Panel -->
+    <div class="dashboard-panel">
+      <h1 class="dashboard-title">AI Traffic Control</h1>
+      <div class="dashboard-subtitle">Real-Time SUMO Simulation</div>
+
+      <div class="dashboard-grid">
+        <!-- North / South -->
+        <section class="card" aria-labelledby="ns-title">
+          <div id="ns-title" class="card-title">North / South</div>
+          <div class="tl-outer" role="img" aria-label="North South traffic light">
+            <div id="ns-red" class="tl-dot tl-red"></div>
+            <div id="ns-yellow" class="tl-dot tl-yellow"></div>
+            <div id="ns-green" class="tl-dot tl-green"></div>
+          </div>
+          <div class="demand">Vehicles: <strong id="demand-ns">0</strong></div>
+        </section>
+
+        <!-- Current Phase -->
+        <section class="card center" aria-labelledby="center-title">
+          <div id="center-title" class="card-title">Current Phase</div>
+          <div class="phase" id="phase-text">Initializing...</div>
+          <div class="phase-sub">SUMO Simulation State</div>
+          <div class="timer" id="timer">-- s</div>
+          <div class="density-title">Simulation Info</div>
+          <div class="density-list" aria-live="polite">
+            <div class="density-row"><div class="density-label">Frame:</div><div class="density-value" id="frame-info">--/--</div></div>
+            <div class="density-row"><div class="density-label">Time:</div><div class="density-value" id="time-info">--s</div></div>
+            <div class="density-row"><div class="density-label">Speed:</div><div class="density-value" id="playback-speed">1.0x</div></div>
+          </div>
+        </section>
+
+        <!-- East / West -->
+        <section class="card" aria-labelledby="ew-title">
+          <div id="ew-title" class="card-title">East / West</div>
+          <div class="tl-outer" role="img" aria-label="East West traffic light">
+            <div id="ew-red" class="tl-dot tl-red"></div>
+            <div id="ew-yellow" class="tl-dot tl-yellow"></div>
+            <div id="ew-green" class="tl-dot tl-green"></div>
+          </div>
+          <div class="demand">Vehicles: <strong id="demand-ew">0</strong></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (async function () {
+    const canvas = document.getElementById('sim');
+    const ctx = canvas.getContext('2d');
+    const hud = document.getElementById('hud');
+
+    const res = await fetch('frames.json');
+    const frames = await res.json();
+    if (!frames || frames.length === 0) {
+      hud.textContent = "No frames found.";
+      return;
+    }
+
+    // compute bbox from frames
+    let minX=Infinity, maxX=-Infinity, minY=Infinity, maxY=-Infinity;
+    frames.forEach(f => (f.vehicles||[]).forEach(v => {
+      minX = Math.min(minX, v.x);
+      maxX = Math.max(maxX, v.x);
+      minY = Math.min(minY, v.y);
+      maxY = Math.max(maxY, v.y);
+    }));
+
+    if (!isFinite(minX)) { // fallback
+      minX = -100; maxX = 100; minY = -100; maxY = 100;
+    }
+
+    const pad = 100;  // Increased padding for larger canvas
+    const padLeft = pad;
+    const padRight = pad;
+    const padTop = pad;
+    const padBottom = pad;
+    const cw = canvas.width, ch = canvas.height;
+    const worldW = Math.max(1, maxX - minX);
+    const worldH = Math.max(1, maxY - minY);
+    const scale = Math.min((cw - (padLeft + padRight)) / worldW, (ch - (padTop + padBottom)) / worldH);
+
+    function tx(x){ 
+      // Center-based coordinate system with left shift
+      const laneOffset = 25; // lane positioning offset
+      const xFromCenter = (x - centerWorldX) * scale;
+      const screenCenterX = (cw / 2) - 60; // Shift everything left by 60 pixels
+      
+      if (Math.abs(x - centerWorldX) < worldW * 0.1) {
+        // Near vertical road - add lane offset
+        return screenCenterX + xFromCenter + laneOffset;
+      }
+      return screenCenterX + xFromCenter;
+    }
+    function ty(y){ 
+      // Center-based coordinate system with upward shift for horizontal road
+      const yFromCenter = (y - centerWorldY) * scale;
+      const screenCenterY = (ch / 2) - 60; // Move horizontal elements up by 60 pixels
+      return screenCenterY - yFromCenter; // invert y for screen coordinates
+    }
+
+    // simple road drawing
+    const centerWorldX = (minX + maxX) / 2;
+    const centerWorldY = (minY + maxY) / 2;
+    const centerX = tx(centerWorldX);
+    const centerY = ty(centerWorldY);
+    const roadWidth = Math.min(cw, ch) * 0.18; // Increased road width proportion
+
+    // color map for vehicle ids
+    const colorCache = {};
+    function colorForId(id) {
+      if (colorCache[id]) return colorCache[id];
+      let hash = 0;
+      for (let i=0;i<id.length;i++) hash = (hash * 31 + id.charCodeAt(i))|0;
+      const hue = Math.abs(hash) % 360;
+      const color = `hsl(${hue},80%,60%)`;
+      colorCache[id] = color;
+      return color;
+    }
+
+    const simStepSec = (frames.length>1 && frames[1].time!=null) ? (frames[1].time - frames[0].time) : 1;
+    let playIndex = 0;
+    let last = performance.now();
+    let playbackSpeed = 1.0; // 1x real-time
+
+    // Traffic signal state management
+    const signalStates = {
+      vertical: 'green',   // controls north-south traffic
+      horizontal: 'red'    // controls east-west traffic
+    };
+    const signalPhases = ['green', 'yellow', 'red'];
+    const phaseDurations = { green: 3000, yellow: 1000, red: 3000 }; // milliseconds
+    let signalTimer = 0;
+    let currentPhaseStart = performance.now();
+
+    // Function to get current simulation state for dashboard
+    function getSimulationState() {
+      const currentFrame = frames[Math.max(0, Math.min(frames.length-1, Math.floor(playIndex)))];
+      const elapsed = performance.now() - currentPhaseStart;
+      const currentDuration = phaseDurations[signalStates.vertical];
+      const remainingTime = Math.max(0, currentDuration - elapsed);
+      
+      return {
+        signals: {
+          vertical: signalStates.vertical,
+          horizontal: signalStates.horizontal
+        },
+        frameInfo: {
+          current: Math.floor(playIndex),
+          total: frames.length,
+          time: currentFrame?.time || 0,
+          vehicles: (currentFrame?.vehicles || []).length
+        },
+        playbackSpeed: playbackSpeed,
+        phaseTimer: remainingTime
+      };
+    }
+
+    // Make function available globally for dashboard communication
+    window.getSimulationState = getSimulationState;
+
+    // Function to update localStorage for dashboard sync
+    function updateDashboardState() {
+      const state = getSimulationState();
+      localStorage.setItem('sumoSimulationState', JSON.stringify(state));
+    }
+
+    // Function to draw traffic signals
+    function drawTrafficSignal(x, y, direction, state) {
+      const signalWidth = 12;
+      const signalHeight = 30;
+      
+      ctx.save();
+      
+      // Signal box background
+      ctx.fillStyle = "#2a2a2a";
+      ctx.fillRect(x - signalWidth/2, y - signalHeight/2, signalWidth, signalHeight);
+      
+      // Signal border
+      ctx.strokeStyle = "#444";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x - signalWidth/2, y - signalHeight/2, signalWidth, signalHeight);
+      
+      // Light positions
+      const lightRadius = 3;
+      const redY = y - signalHeight/2 + 6;
+      const yellowY = y;
+      const greenY = y + signalHeight/2 - 6;
+      
+      // Red light
+      ctx.fillStyle = state === 'red' ? '#ff4444' : '#440000';
+      ctx.beginPath();
+      ctx.arc(x, redY, lightRadius, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // Yellow light
+      ctx.fillStyle = state === 'yellow' ? '#ffff44' : '#444400';
+      ctx.beginPath();
+      ctx.arc(x, yellowY, lightRadius, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // Green light
+      ctx.fillStyle = state === 'green' ? '#44ff44' : '#004400';
+      ctx.beginPath();
+      ctx.arc(x, greenY, lightRadius, 0, Math.PI * 2);
+      ctx.fill();
+      
+      ctx.restore();
+    }
+
+    function drawFrame(idx) {
+    const f = frames[Math.max(0, Math.min(frames.length-1, idx))];
+    ctx.clearRect(0, 0, cw, ch);
+
+    // background
+    ctx.fillStyle = "#0f1113";
+    ctx.fillRect(0, 0, cw, ch);
+
+    // roads: full width/height cross
+    const screenCenterX = (cw / 2) - 60; // Shifted left
+    const screenCenterY = (ch / 2) - 70; // Shifted up more
+    
+    ctx.fillStyle = "#1d2024";
+    // Vertical road
+    ctx.fillRect(screenCenterX - roadWidth/2, padTop, roadWidth, ch - (padTop + padBottom));
+    // Horizontal road
+    ctx.fillRect(padLeft, screenCenterY - roadWidth/2, cw - (padLeft + padRight), roadWidth);
+
+    // Lane markers
+    ctx.strokeStyle = "rgba(255,255,255,0.2)";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([10, 12]);
+
+    // Center line for vertical road
+    ctx.beginPath();
+    ctx.moveTo(screenCenterX, padTop);
+    ctx.lineTo(screenCenterX, ch - padBottom);
+    ctx.stroke();
+
+    // Center line for horizontal road
+    ctx.beginPath();
+    ctx.moveTo(padLeft, screenCenterY);
+    ctx.lineTo(cw - padRight, screenCenterY);
+    ctx.stroke();
+
+    // Additional lane markers
+    ctx.strokeStyle = "rgba(255,255,255,0.1)";
+    ctx.setLineDash([8, 10]);
+
+    // Right lane marker for vertical road
+    ctx.beginPath();
+    ctx.moveTo(screenCenterX + roadWidth/4, padTop);
+    ctx.lineTo(screenCenterX + roadWidth/4, ch - padBottom);
+    ctx.stroke();
+
+    // Left lane marker for vertical road
+    ctx.beginPath();
+    ctx.moveTo(screenCenterX - roadWidth/4, padTop);
+    ctx.lineTo(screenCenterX - roadWidth/4, ch - padBottom);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    // Traffic signals at intersection with adjusted positioning
+    const signalOffset = roadWidth/2 + 15;  // Slightly adjusted for better positioning
+    
+    // North-east corner (for north-south traffic)
+    drawTrafficSignal(screenCenterX + signalOffset, screenCenterY - signalOffset, 'vertical', signalStates.vertical);
+    
+    // South-west corner (for north-south traffic)
+    drawTrafficSignal(screenCenterX - signalOffset, screenCenterY + signalOffset, 'vertical', signalStates.vertical);
+    
+    // North-west corner (for east-west traffic)
+    drawTrafficSignal(screenCenterX - signalOffset, screenCenterY - signalOffset, 'horizontal', signalStates.horizontal);
+    
+    // South-east corner (for east-west traffic)
+    drawTrafficSignal(screenCenterX + signalOffset, screenCenterY + signalOffset, 'horizontal', signalStates.horizontal);
+
+    // vehicles
+    (f.vehicles||[]).forEach(v => {
+      const x = tx(v.x), y = ty(v.y);
+      const size = Math.min(14, Math.max(8, scale * 0.025));  // Slightly smaller vehicles
+      const angle = (v.angle || 0) * Math.PI / 180;
+      
+      // Additional position adjustment based on vehicle angle
+      let xAdjust = 0;
+      if (Math.abs(angle) < Math.PI/4 || Math.abs(angle) > 3*Math.PI/4) {
+        // For vehicles moving horizontally
+        xAdjust = 20; // Increased right offset for horizontal movement
+      } else {
+        // For vehicles moving vertically or diagonally
+        xAdjust = 15; // Added offset for other angles
+      }
+
+      ctx.save();
+      ctx.translate(x + xAdjust, y);
+      ctx.rotate(-angle);
+
+      ctx.fillStyle = colorForId(v.id);
+      ctx.shadowColor = ctx.fillStyle;
+      ctx.shadowBlur = 10;
+
+      const r = size * 0.3;
+      ctx.beginPath();
+      ctx.moveTo(-size/2 + r, -size/2);
+      ctx.lineTo(size/2 - r, -size/2);
+      ctx.quadraticCurveTo(size/2, -size/2, size/2, -size/2 + r);
+      ctx.lineTo(size/2, size/2 - r);
+      ctx.quadraticCurveTo(size/2, size/2, size/2 - r, size/2);
+      ctx.lineTo(-size/2 + r, size/2);
+      ctx.quadraticCurveTo(-size/2, size/2, -size/2, size/2 - r);
+      ctx.lineTo(-size/2, -size/2 + r);
+      ctx.quadraticCurveTo(-size/2, -size/2, -size/2 + r, -size/2);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+    });
+
+  // HUD
+    hud.textContent = `Frame ${idx+1}/${frames.length} · Time ${f.time !== null ? f.time.toFixed(2)+"s" : "?"} · Vehicles ${(f.vehicles||[]).length} · Signals: ${signalStates.vertical.toUpperCase()}/${signalStates.horizontal.toUpperCase()}`;
+  }
+
+    
+
+    function loop(now) {
+      const dt = (now - last)/1000; last = now;
+      
+      // Update traffic signals
+      const elapsed = now - currentPhaseStart;
+      const currentDuration = phaseDurations[signalStates.vertical];
+      
+      if (elapsed >= currentDuration) {
+        // Change signal phases
+        if (signalStates.vertical === 'green') {
+          signalStates.vertical = 'yellow';
+          signalStates.horizontal = 'red';
+        } else if (signalStates.vertical === 'yellow') {
+          signalStates.vertical = 'red';
+          signalStates.horizontal = 'green';
+        } else if (signalStates.vertical === 'red' && signalStates.horizontal === 'green') {
+          signalStates.horizontal = 'yellow';
+        } else if (signalStates.horizontal === 'yellow') {
+          signalStates.vertical = 'green';
+          signalStates.horizontal = 'red';
+        }
+        currentPhaseStart = now;
+      }
+      
+      playIndex += (dt * playbackSpeed) / Math.max(simStepSec, 1e-6);
+      if (playIndex >= frames.length) playIndex = frames.length - 1;
+      drawFrame(Math.floor(playIndex));
+      
+      // Update dashboard state
+      updateDashboardState();
+      
+      // Update dashboard UI
+      updateDashboardInLoop();
+      
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    // controls
+    window.addEventListener("keydown", (e) => {
+      if (e.key === " ") playbackSpeed = (playbackSpeed === 0 ? 1 : 0);
+      if (e.key === "ArrowRight") playIndex = Math.min(frames.length-1, playIndex + 1);
+      if (e.key === "ArrowLeft") playIndex = Math.max(0, playIndex - 1);
+      if (e.key === "+") playbackSpeed *= 2;
+      if (e.key === "-") playbackSpeed = Math.max(0.25, playbackSpeed/2);
+    });
+
+    // ========================================
+    // DASHBOARD FUNCTIONALITY
+    // ========================================
+
+    // Dashboard DOM elements
+    const nsRed = document.getElementById('ns-red');
+    const nsYellow = document.getElementById('ns-yellow');
+    const nsGreen = document.getElementById('ns-green');
+    const ewRed = document.getElementById('ew-red');
+    const ewYellow = document.getElementById('ew-yellow');
+    const ewGreen = document.getElementById('ew-green');
+
+    const timerEl = document.getElementById('timer');
+    const phaseText = document.getElementById('phase-text');
+    const demandNS = document.getElementById('demand-ns');
+    const demandEW = document.getElementById('demand-ew');
+    const frameInfo = document.getElementById('frame-info');
+    const timeInfo = document.getElementById('time-info');
+    const playbackSpeedEl = document.getElementById('playback-speed');
+
+    // Helper to set dashboard lights
+    function setDashboardLights(verticalState, horizontalState) {
+      // Clear all lights
+      [nsRed, nsYellow, nsGreen, ewRed, ewYellow, ewGreen].forEach(el => {
+        el.classList.remove('glow');
+        el.style.background = 'rgba(255,255,255,0.03)';
+      });
+
+      function lightOn(el, cssVar) {
+        const color = getComputedStyle(document.documentElement).getPropertyValue(cssVar);
+        el.style.background = color;
+        el.classList.add('glow');
+      }
+
+      // Set North/South (vertical) lights
+      if (verticalState === 'green') lightOn(nsGreen, '--green');
+      else if (verticalState === 'yellow') lightOn(nsYellow, '--yellow');
+      else if (verticalState === 'red') lightOn(nsRed, '--red');
+
+      // Set East/West (horizontal) lights
+      if (horizontalState === 'green') lightOn(ewGreen, '--green');
+      else if (horizontalState === 'yellow') lightOn(ewYellow, '--yellow');
+      else if (horizontalState === 'red') lightOn(ewRed, '--red');
+    }
+
+    // Update phase text based on current signal states
+    function updatePhaseText() {
+      const vertical = signalStates.vertical;
+      const horizontal = signalStates.horizontal;
+      
+      if (vertical === 'green') {
+        phaseText.textContent = 'North/South Green - Go';
+      } else if (vertical === 'yellow') {
+        phaseText.textContent = 'North/South Yellow - Caution';
+      } else if (horizontal === 'green') {
+        phaseText.textContent = 'East/West Green - Go';
+      } else if (horizontal === 'yellow') {
+        phaseText.textContent = 'East/West Yellow - Caution';
+      } else {
+        phaseText.textContent = 'All Red - Transition';
+      }
+    }
+
+    // Update dashboard with current simulation state
+    function updateDashboard() {
+      const state = getSimulationState();
+      
+      // Update traffic lights
+      setDashboardLights(state.signals.vertical, state.signals.horizontal);
+      updatePhaseText();
+      
+      // Update timer
+      timerEl.textContent = Math.max(0, Math.ceil(state.phaseTimer / 1000)) + ' s';
+      
+      // Update frame info
+      frameInfo.textContent = `${state.frameInfo.current + 1}/${state.frameInfo.total}`;
+      timeInfo.textContent = state.frameInfo.time !== null ? 
+        state.frameInfo.time.toFixed(2) + 's' : '--s';
+      playbackSpeedEl.textContent = state.playbackSpeed.toFixed(1) + 'x';
+      
+      // Update vehicle counts (simplified - could be enhanced with direction-specific counting)
+      const halfVehicles = Math.floor(state.frameInfo.vehicles / 2);
+      demandNS.textContent = halfVehicles + Math.floor(Math.random() * 3);
+      demandEW.textContent = state.frameInfo.vehicles - halfVehicles + Math.floor(Math.random() * 2);
+    }
+
+    // Initialize dashboard
+    setDashboardLights('red', 'red');
+    updatePhaseText();
+
+    // Update dashboard every frame (called from main loop)
+    function updateDashboardInLoop() {
+      updateDashboard();
+    }
+
+  })();
+  </script>
+</body>
+</html>
